@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國語期末互動複習｜第11課〈耶誕禮物〉</title>
+  <style>
+    :root {
+      --bg-cream: #faf7f0;
+      --card-white: #ffffff;
+      --note-yellow: #f9ecc3;
+      --note-border: #e6d396;
+      --mint-highlight: #d4edd9;
+      --mint-dark: #2e7d47;
+      --accent-orange: #e67e22;
+      --accent-blue: #3b6e9c;
+      --text-main: #2d2a26;
+      --text-muted: #6b645c;
+      --wrong-bg: #fde8e8;
+      --wrong-dark: #c0392b;
+      --shadow: 0 4px 14px rgba(45, 42, 38, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding-bottom: 64px;
+    }
+
+    header {
+      background: #fffdf9;
+      border-bottom: 2px solid #ece5d5;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      background: var(--note-yellow);
+      border: 1.5px solid var(--note-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #6e5819;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: #f0ebe0;
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card-white);
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sticky-card {
+      background: var(--note-yellow);
+      border: 1.5px solid var(--note-border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .white-card {
+      background: var(--card-white);
+      border: 1.5px solid #ebe3d3;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.22rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #2b2620;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 14px 0 8px;
+      color: #4a3f30;
+    }
+
+    .highlight {
+      background: var(--mint-highlight);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .summary-box {
+      background: #fffdf6;
+      border: 1.5px solid #e7dcb9;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .structure-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .step-box {
+      background: #faf7f0;
+      border: 1.5px solid #e5dcc9;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-img {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      display: block;
+      background: #efe9dc;
+    }
+
+    .step-body {
+      padding: 12px 14px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--mint-highlight);
+      color: var(--mint-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .note-list {
+      list-style: none;
+    }
+
+    .note-list li {
+      margin-bottom: 10px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .note-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #e6decb;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th {
+      background: #f4eee1;
+      font-weight: 700;
+    }
+
+    .radical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .radical-item {
+      background: #fffdf8;
+      border: 1.5px solid #e5dcc9;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .radical-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .radical-char {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .radical-tag {
+      background: var(--mint-highlight);
+      color: var(--mint-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .idiom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .idiom-box {
+      background: #fcfaf4;
+      border: 1.5px solid #e6decb;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .idiom-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    .sentence-card {
+      background: #fffdf9;
+      border: 1.5px solid #e6decb;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .sentence-card.imitation-card {
+      background: #fffdf4;
+      border-color: #e6d396;
+    }
+
+    .sentence-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sentence-word {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .sentence-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: #f4efe4;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .imitation-model {
+      font-size: 0.92rem;
+      background: #f7f3ea;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #4a3f30;
+    }
+
+    .sentence-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d8ceb9;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .sentence-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .sentence-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sentence-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f4f8f4;
+      border-left: 4px solid var(--mint-dark);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .sentence-feedback.show {
+      display: block;
+    }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .flashcard {
+      background: #fffdf8;
+      border: 2px dashed #d8ccb4;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      user-select: none;
+    }
+
+    .flashcard:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-orange);
+    }
+
+    .flashcard.revealed {
+      background: var(--mint-highlight);
+      border-style: solid;
+      border-color: var(--mint-dark);
+    }
+
+    .fc-word {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .fc-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard.revealed .fc-hint {
+      color: #184a28;
+      font-weight: 700;
+    }
+
+    .formula-box {
+      background: #f7f3ea;
+      border-left: 4px solid var(--accent-orange);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-weight: 700;
+    }
+
+    .quick-q-item {
+      border: 1.5px solid #ebe3d3;
+      background: #fffdf9;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quick-q-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .quick-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-btn {
+      border: 1.5px solid #dcd2be;
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      color: var(--text-main);
+    }
+
+    .quick-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #f3f7fb;
+    }
+
+    .quick-btn.correct {
+      background: var(--mint-highlight);
+      border-color: var(--mint-dark);
+      color: #184a28;
+    }
+
+    .quick-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-dark);
+      color: #7a1c15;
+    }
+
+    .quick-ans-tip {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f4f1e8;
+      display: none;
+    }
+
+    .quick-ans-tip.show {
+      display: block;
+    }
+
+    .quiz-dashboard {
+      background: var(--card-white);
+      border: 1.5px solid #e6decb;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-group {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      color: var(--mint-dark);
+      margin-left: 4px;
+    }
+
+    .quiz-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: 1.5px solid #d5cab5;
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      color: var(--text-main);
+    }
+
+    .action-btn:hover {
+      background: #f4efe4;
+    }
+
+    .action-btn.primary {
+      background: var(--mint-dark);
+      color: #fff;
+      border-color: var(--mint-dark);
+    }
+
+    .action-btn.primary:hover {
+      background: #236337;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ece5d5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--mint-dark);
+      transition: width 0.3s ease;
+    }
+
+    .q-card {
+      background: var(--card-white);
+      border: 1.5px solid #ebe3d3;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      background: var(--note-yellow);
+      border: 1px solid var(--note-border);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .q-tag {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f3efe6;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #e2d9c8;
+      background: #fffdf9;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #f4f8fc;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eee7d7;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--mint-highlight);
+      border-color: var(--mint-dark);
+      color: #164726;
+      font-weight: 700;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--mint-dark);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-dark);
+      color: #7a1c15;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--wrong-dark);
+      color: #fff;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #f7f4ec;
+      border-left: 4px solid var(--mint-dark);
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>📖 國語期末互動探究板</span>
+        <span class="brand-badge">第11課〈耶誕禮物〉</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchMainTab('review', this)">一、課文重點複習</button>
+        <button class="tab-btn" onclick="switchMainTab('quiz', this)">二、第11課考古題（25題）</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 第一部分：第11課文複習 ==================== -->
+    <section id="panel-review" class="section-panel active">
+
+      <!-- 1. 課文大意與起承轉合圖文結構脈絡 -->
+      <div class="white-card">
+        <h2>🧭 課文大意與「起・承・轉・合」圖解</h2>
+        <div class="summary-box">
+          <strong>📝 課文大意：</strong>本課以<span class="highlight">耶誕禮物</span>為線索，描寫送禮與收禮之間的情感交流，說明禮物的真正價值不在於價格高低，而在於<span class="highlight">用心體察對方的需要、付出真誠心意與分享祝福</span>。
+        </div>
+        <div class="structure-steps">
+          <div class="step-box">
+            <img class="step-img" src="https://cdn01.pinkoi.com/product/Af9sM6Af/42/640x530.jpg" alt="耶誕禮盒與小雪人插畫象徵期待禮物" />
+            <div class="step-body">
+              <div class="step-badge">起・禮物期待</div>
+              <p>圍繞耶誕節送禮與收禮的期待展開，思考什麼才是真正有意義的禮物。</p>
+            </div>
+          </div>
+          <div class="step-box">
+            <img class="step-img" src="https://en.pimg.jp/119/541/583/1/119541583.jpg" alt="多款禮物插畫象徵用心挑選與心意" />
+            <div class="step-body">
+              <div class="step-badge">承・用心挑選</div>
+              <p>從對方的喜好與實際需求出發，體會「禮輕情意重」與「推己及人」的關懷。</p>
+            </div>
+          </div>
+          <div class="step-box">
+            <img class="step-img" src="https://en.pimg.jp/095/380/607/1/95380607.jpg" alt="孩子們分享與交流插畫象徵收到禮物的感動" />
+            <div class="step-body">
+              <div class="step-badge">轉・心意共鳴</div>
+              <p>收到禮物後的感動與體悟，明白真誠的心意與陪伴比物品本身更珍貴。</p>
+            </div>
+          </div>
+          <div class="step-box">
+            <img class="step-img" src="https://png.pngtree.com/thumb_back/fw800/background/20241210/pngtree-buddha-seated-on-a-lotus-with-golden-aura-and-soft-glowing-image_16742069.jpg" alt="金色佛像端坐蓮花上並散發柔和光暈象徵祝福傳遞" />
+            <div class="step-body">
+              <div class="step-badge">合・祝福傳遞</div>
+              <p>把收到的溫暖轉化為對他人的祝福與分享，讓愛與關懷在生活中延續。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 速記手冊 + 段落結構表 -->
+      <div class="grid-2">
+        <div class="sticky-card">
+          <h2>📌 第 11 課 期末考速記手冊</h2>
+          <ul class="note-list">
+            <li><strong>核心主題：</strong>禮物的真正意義在於<span class="highlight">心意、體貼與祝福</span>，而非昂貴價格。</li>
+            <li><strong>關懷態度：</strong>學會<span class="highlight">推己及人</span>，站在對方的角度設想需要與感受。</li>
+            <li><strong>補充成語：</strong><span class="highlight">禮輕情意重、推己及人、情深意重、雪中送炭</span>。</li>
+            <li><strong>閱讀啟示：</strong>懂得珍惜與感恩，並樂於把溫暖與祝福分享給他人。</li>
+          </ul>
+        </div>
+
+        <div class="white-card" style="margin-bottom:0;">
+          <h2>🗺️ 四段脈絡與核心啟示</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>段落</th>
+                <th>情節焦點</th>
+                <th>核心啟示</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>起</strong></td>
+                <td>耶誕禮物的期待與想像</td>
+                <td>思考禮物的真正價值</td>
+              </tr>
+              <tr>
+                <td><strong>承</strong></td>
+                <td>設想對方需求、用心準備</td>
+                <td>推己及人、禮輕情意重</td>
+              </tr>
+              <tr>
+                <td><strong>轉</strong></td>
+                <td>交換心意與體會感動</td>
+                <td>真誠關懷勝過物質享受</td>
+              </tr>
+              <tr>
+                <td><strong>合</strong></td>
+                <td>珍惜祝福並分享溫暖</td>
+                <td>讓善意與情誼持續傳遞</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. 補充生字注音與部首 -->
+      <div class="white-card">
+        <h2>🧩 補充生字注音與部首</h2>
+        <p style="color:var(--text-muted); font-size:0.93rem;">先記牢生字注音、部首與字形構造，考試遇到辨字與部首題更穩當：</p>
+        <div class="radical-grid">
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">誕（ㄉㄢˋ）</span>
+              <span class="radical-tag">辵部</span>
+            </div>
+            <div style="font-size:0.9rem;">耶誕、誕生；右邊為「延」</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">贈（ㄗㄥˋ）</span>
+              <span class="radical-tag">貝部</span>
+            </div>
+            <div style="font-size:0.9rem;">贈送、贈與，與財物／禮物有關</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">惜（ㄒㄧˊ）</span>
+              <span class="radical-tag">心部</span>
+            </div>
+            <div style="font-size:0.9rem;">珍惜、愛惜，心部（注音：ㄒㄧˊ）</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">願（ㄩㄢˋ）</span>
+              <span class="radical-tag">頁部</span>
+            </div>
+            <div style="font-size:0.9rem;">願望、心願，頁部</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">暖（ㄋㄨㄢˇ）</span>
+              <span class="radical-tag">日部</span>
+            </div>
+            <div style="font-size:0.9rem;">溫暖、暖心，日部（非「緩」）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 成語與詞語翻卡 -->
+      <div class="white-card">
+        <h2>🔤 成語與生字翻卡考驗（點擊卡片看答案）</h2>
+        <div class="flashcard-grid">
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「誕」生</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄉㄢˋ（辵部）<br>右邊為「延」</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「贈」送</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄗㄥˋ（貝部）<br>把禮物送給他人</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">珍「惜」</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄒㄧˊ（心部）<br>愛惜、重視</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">心「願」</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄩㄢˋ（頁部）<br>心中的希望與想望</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">溫「暖」</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄋㄨㄢˇ（日部）<br>非「緩」字</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「禮輕情意重」</div>
+            <div class="fc-hint">點擊看注音與意思</div>
+            <div class="fc-hint" style="display:none">ㄌㄧˇ ㄑㄧㄥ ㄑㄧㄥˊ ㄧˋ ㄓㄨㄥˋ<br>禮物雖輕，但心意很深厚</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「推己及人」</div>
+            <div class="fc-hint">點擊看注音與意思</div>
+            <div class="fc-hint" style="display:none">ㄊㄨㄟ ㄐㄧˇ ㄐㄧˊ ㄖㄣˊ<br>設身處地、體諒他人</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「雪中送炭」</div>
+            <div class="fc-hint">點擊看注音與意思</div>
+            <div class="fc-hint" style="display:none">ㄒㄩㄝˇ ㄓㄨㄥ ㄙㄨㄥˋ ㄊㄢˋ<br>在急難時給予及時幫助</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 補充成語與互動造句 -->
+      <div class="white-card">
+        <h2>📚 補充成語與互動造句練習</h2>
+        <div class="idiom-grid">
+          <div class="idiom-box">
+            <div class="idiom-title">禮輕情意重</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>禮物雖然簡單或輕巧，但蘊含的心意十分深厚。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>親手折的紙星星雖然不貴，卻是<span class="highlight">禮輕情意重</span>的祝福。</p>
+          </div>
+          <div class="idiom-box">
+            <div class="idiom-title">推己及人</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>把自己能體會的心情與需要推及到別人身上。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>挑禮物時如果能<span class="highlight">推己及人</span>，就能送出對方真正喜歡的心意。</p>
+          </div>
+          <div class="idiom-box">
+            <div class="idiom-title">情深意重</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>感情深厚、心意真誠。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>朋友手寫的耶誕卡片<span class="highlight">情深意重</span>，讓我感到非常溫暖。</p>
+          </div>
+          <div class="idiom-box">
+            <div class="idiom-title">雪中送炭</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>在別人最需要幫助的時候伸出援手。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>在我忘記帶文具時，同學借我筆，真是<span class="highlight">雪中送炭</span>。</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:20px;">✏️ 互動造句練習區（補充成語造句＋心意句型仿寫）</h3>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:12px;">先在輸入框寫出自己的句子，再按「檢視範例與提醒」與孩子一起討論！</p>
+        <div id="sentence-practice-box"></div>
+      </div>
+
+      <!-- 6. 句型與核心觀念拆解 -->
+      <div class="white-card">
+        <h2>✍️ 句型與核心觀念拆解</h2>
+        <ul class="note-list">
+          <li><strong>心意與行動對照：</strong>透過「雖然……但是……」或「不只……更……」寫出禮物背後的關懷。例如：這份禮物<span class="highlight">不只</span>是一張卡片，<span class="highlight">更</span>是一份溫暖的陪伴。</li>
+          <li><strong>設身處地思考：</strong>送禮或幫助他人時，先想想對方需要什麼，比單純比價錢更有意義。</li>
+        </ul>
+        <div class="formula-box">
+          送禮與分享秘訣：先想對方需要 → 附上真誠心意 → 懂得感恩回應<br>
+          👉 記住「禮輕情意重」與「推己及人」，每一份心意都能帶來溫暖
+        </div>
+      </div>
+
+      <!-- 7. 課文複習快問快答 -->
+      <div class="white-card">
+        <h2>⚡ 課文重點快問快答（6 題）</h2>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:12px;">複習完上方筆記後，點選選項立即測試自己記熟了沒！</p>
+        <div id="quick-quiz-box"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 第二部分：第11課考古題25題 ==================== -->
+    <section id="panel-quiz" class="section-panel">
+      <div class="quiz-dashboard">
+        <div class="stats-group">
+          <div class="stat-item">已作答：<span class="stat-num" id="stat-answered">0</span> / 25</div>
+          <div class="stat-item">答對題數：<span class="stat-num" id="stat-correct">0</span></div>
+          <div class="stat-item">目前得分：<span class="stat-num" id="stat-score">0</span> 分</div>
+        </div>
+        <div class="quiz-controls">
+          <button class="action-btn" id="btn-filter-wrong" onclick="toggleWrongOnly()">🔍 只看答錯題目</button>
+          <button class="action-btn primary" onclick="resetQuiz()">🔄 全部重新作答</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="quiz-container"></div>
+    </section>
+  </main>
+
+  <script>
+    function toggleFlashcard(card) {
+      card.classList.toggle('revealed');
+      const hints = card.querySelectorAll('.fc-hint');
+      const isRev = card.classList.contains('revealed');
+      hints[0].style.display = isRev ? 'none' : 'block';
+      hints[1].style.display = isRev ? 'block' : 'none';
+    }
+
+    function switchMainTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + tabName).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const sentenceTasks = [
+      {
+        type: "word",
+        word: "禮輕情意重",
+        hint: "成語造句｜禮物雖簡單但心意深厚",
+        model: "",
+        placeholder: "例如：親手做的餅乾雖然簡單，卻是禮輕情意重的禮物。",
+        sample: "親手折的紙星星雖然不貴，卻是禮輕情意重的祝福。",
+        checkTip: "檢核重點：是否寫出「禮物不重或簡單，但心意很深厚」？"
+      },
+      {
+        type: "word",
+        word: "推己及人",
+        hint: "成語造句｜把自己能體會的心情推及他人",
+        model: "",
+        placeholder: "例如：我們要學會推己及人，體諒別人的辛苦與需要。",
+        sample: "挑禮物時如果能推己及人，就能送出對方真正喜歡的心意。",
+        checkTip: "檢核重點：是否呈現「設身處地、體諒他人」的態度？"
+      },
+      {
+        type: "word",
+        word: "情深意重",
+        hint: "成語造句｜描寫感情深厚、心意真誠",
+        model: "",
+        placeholder: "例如：阿公寫給我的信情深意重，我會好好保存。",
+        sample: "朋友手寫的耶誕卡片情深意重，讓我感到非常溫暖。",
+        checkTip: "檢核重點：是否用來形容「深厚的感情與真誠的心意」？"
+      },
+      {
+        type: "word",
+        word: "雪中送炭",
+        hint: "成語造句｜在別人最需要的時候給予幫助",
+        model: "",
+        placeholder: "例如：在我生病請假時，同學幫我抄筆記真是雪中送炭。",
+        sample: "在我忘記帶文具時，同學借我筆，真是雪中送炭。",
+        checkTip: "檢核重點：是否寫出「在困難或急需時提供協助」？"
+      },
+      {
+        type: "imitation-sequence",
+        word: "心意句型仿寫",
+        hint: "句型仿寫｜不只……更……，寫出禮物背後的溫暖",
+        model: "<strong>仿寫方向：</strong>這份禮物不只是一樣物品，更是一份真誠的祝福與陪伴。",
+        placeholder: "例如：這張卡片不只寫滿祝福，更藏著滿滿的關懷。",
+        sample: "這張卡片不只寫滿祝福，更藏著滿滿的關懷與心意。",
+        checkTip: "檢核重點：後一句是否比前一句更有層次、更能點出心意？"
+      }
+    ];
+
+    function renderSentencePractice() {
+      const box = document.getElementById('sentence-practice-box');
+      box.innerHTML = '';
+
+      sentenceTasks.forEach((task, idx) => {
+        const card = document.createElement('div');
+        const isSpecial = task.type !== 'word';
+        card.className = isSpecial ? 'sentence-card imitation-card' : 'sentence-card';
+
+        const titleText = task.type === 'word'
+          ? `造句成語：「${task.word}」`
+          : `✨ ${task.word}`;
+
+        card.innerHTML = `
+          <div class="sentence-head">
+            <span class="sentence-word">${titleText}</span>
+            <span class="sentence-hint">${task.hint}</span>
+          </div>
+          ${task.model ? `<div class="imitation-model">${task.model}</div>` : ''}
+          <input type="text" class="sentence-input" id="s-input-${idx}" placeholder="${task.placeholder}" />
+          <div class="sentence-actions">
+            <button class="action-btn primary" onclick="checkSentence(${idx})">✨ 檢視範例與提醒</button>
+            <button class="action-btn" onclick="clearSentence(${idx})">清除重寫</button>
+          </div>
+          <div class="sentence-feedback" id="s-fb-${idx}"></div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function checkSentence(idx) {
+      const task = sentenceTasks[idx];
+      const inputEl = document.getElementById(`s-input-${idx}`);
+      const fbEl = document.getElementById(`s-fb-${idx}`);
+      const userText = inputEl.value.trim();
+
+      let statusLine = "";
+      if (!userText) {
+        statusLine = "📝 還沒有輸入內容喔！可以先試著寫寫看，再參考下方範例：";
+      } else if (task.type === 'word') {
+        const hasWord = userText.includes(task.word);
+        statusLine = hasWord
+          ? `✅ 很棒！句子中有用到「<strong>${task.word}</strong>」，來看看參考範例與檢核提醒：`
+          : `💡 提醒：你的句子裡還沒出現「<strong>${task.word}</strong>」這個成語喔！可以試著加進去：`;
+      } else {
+        const hasNotOnly = userText.includes("不只");
+        const hasMore = userText.includes("更");
+        statusLine = (hasNotOnly && hasMore)
+          ? "✅ 很棒！句子中有正確搭配「<strong>不只……更……</strong>」，來對照參考範例："
+          : "💡 提醒：可以試著搭配「<strong>不只……更……</strong>」寫出更深的層次喔！來看看參考範例：";
+      }
+
+      fbEl.innerHTML = `
+        <div style="margin-bottom:6px;">${statusLine}</div>
+        <div style="margin-bottom:6px;"><strong>參考範例：</strong>${task.sample}</div>
+        <div style="color:var(--text-muted);">${task.checkTip}</div>
+      `;
+      fbEl.classList.add('show');
+    }
+
+    function clearSentence(idx) {
+      document.getElementById(`s-input-${idx}`).value = '';
+      const fbEl = document.getElementById(`s-fb-${idx}`);
+      fbEl.classList.remove('show');
+      fbEl.innerHTML = '';
+    }
+
+    const quickQuestions = [
+      {
+        q: "1. 第 11 課〈耶誕禮物〉想傳達的禮物核心價值是什麼？",
+        opts: ["心意、體貼與祝福比價格更重要", "禮物一定要越貴越好", "只要收禮物不用送禮物"],
+        ans: 0,
+        tip: "禮物的珍貴在於用心體察對方需要、付出真誠心意與祝福。"
+      },
+      {
+        q: "2. 下列哪一個成語最適合形容「禮物雖簡單，但心意很深厚」？",
+        opts: ["禮輕情意重", "雪中送炭", "眾說紛紜"],
+        ans: 0,
+        tip: "「禮輕情意重」指禮物雖輕，但心意與情誼深厚。"
+      },
+      {
+        q: "3. 「推己及人」的意思最接近下列哪一項？",
+        opts: ["設身處地、體諒他人", "只顧自己不管別人", "把東西推倒在地上"],
+        ans: 0,
+        tip: "「推己及人」指把自己能體會的心情與想法推及他人。"
+      },
+      {
+        q: "4. 「雪中送炭」是指什麼樣的情況？",
+        opts: ["在別人最困難、急需幫忙時給予協助", "在下雪天去烤火", "送很多煤炭給別人當裝飾"],
+        ans: 0,
+        tip: "「雪中送炭」比喻在他人急難時提供及時幫助。"
+      },
+      {
+        q: "5. 「贈」與「惜」的注音及部首分別是什麼？",
+        opts: ["「贈」ㄗㄥˋ（貝部）、「惜」ㄒㄧˊ（心部）", "「贈」ㄗㄥˋ（心部）、「惜」ㄒㄧ（貝部）", "「贈」ㄗㄥ（頁部）、「惜」ㄒㄧˊ（日部）"],
+        ans: 0,
+        tip: "「贈」讀作 ㄗㄥˋ（貝部），「惜」讀作 ㄒㄧˊ（心部）。"
+      },
+      {
+        q: "6. 收到別人用心的禮物後，我們應該抱持什麼態度？",
+        opts: ["珍惜感恩並懂得分享溫暖", "嫌棄禮物不夠貴", "隨手丟在一旁不理會"],
+        ans: 0,
+        tip: "珍惜對方的心意並心懷感恩，也讓善意繼續傳遞。"
+      }
+    ];
+
+    function renderQuickQuiz() {
+      const box = document.getElementById('quick-quiz-box');
+      box.innerHTML = '';
+      quickQuestions.forEach((item) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'quick-q-item';
+
+        const title = document.createElement('div');
+        title.className = 'quick-q-title';
+        title.textContent = item.q;
+        wrap.appendChild(title);
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'quick-opts';
+
+        const tipDiv = document.createElement('div');
+        tipDiv.className = 'quick-ans-tip';
+        tipDiv.textContent = `💡 解析：${item.tip}`;
+
+        item.opts.forEach((optText, optIndex) => {
+          const btn = document.createElement('button');
+          btn.className = 'quick-btn';
+          btn.textContent = optText;
+          btn.onclick = () => {
+            optsDiv.querySelectorAll('.quick-btn').forEach((b, idx) => {
+              b.disabled = true;
+              if (idx === item.ans) b.classList.add('correct');
+              else if (idx === optIndex) b.classList.add('wrong');
+            });
+            tipDiv.classList.add('show');
+          };
+          optsDiv.appendChild(btn);
+        });
+
+        wrap.appendChild(optsDiv);
+        wrap.appendChild(tipDiv);
+        box.appendChild(wrap);
+      });
+    }
+
+    const questions = [
+      {
+        tag: "課文主旨",
+        q: "第 11 課〈耶誕禮物〉最想告訴我們，一份好禮物的關鍵是什麼？",
+        options: [
+          "價格一定要非常昂貴，才有面子",
+          "用心體察對方的需要與感受，付出真誠的心意",
+          "包裝紙一定要閃閃發亮",
+          "數量越多越好，越多越有價值"
+        ],
+        ans: 1,
+        exp: "禮物的珍貴不在於金錢高低，而在於用心設想對方的需要與真誠祝福。"
+      },
+      {
+        tag: "補充成語",
+        q: "「雖然只是親手畫的一張小卡片，卻是□□□□的耶誕祝福。」空格中最適合填入哪一個成語？",
+        options: [
+          "禮輕情意重",
+          "雪中送炭",
+          "眾說紛紜",
+          "唱反調"
+        ],
+        ans: 0,
+        exp: "「禮輕情意重」指禮物雖簡單輕巧，但蘊含的心意十分深厚。"
+      },
+      {
+        tag: "補充成語",
+        q: "「挑禮物時如果能□□□□，站在對方的角度想一想，就能送出最適合的心意。」空格中最適合填入哪一個成語？",
+        options: [
+          "推己及人",
+          "鬧彆扭",
+          "半途而廢",
+          "自私自利"
+        ],
+        ans: 0,
+        exp: "「推己及人」指把自己能體會的想法與心情推及他人，懂得設身處地。"
+      },
+      {
+        tag: "補充成語",
+        q: "「阿嬤親手織的圍巾□□□□，讓我在寒冬裡覺得好溫暖。」空格中最適合填入哪一個成語？",
+        options: [
+          "情深意重",
+          "微不足道",
+          "各抒己見",
+          "心不在焉"
+        ],
+        ans: 0,
+        exp: "「情深意重」形容感情深厚、心意真誠，最適合填入空格。"
+      },
+      {
+        tag: "補充成語",
+        q: "「在同學最需要幫忙的時候伸出援手，就像□□□□一樣令人感動。」空格中最適合填入哪一個成語？",
+        options: [
+          "雪中送炭",
+          "多采多姿",
+          "呼朋引伴",
+          "一鳴驚人"
+        ],
+        ans: 0,
+        exp: "「雪中送炭」比喻在他人急需幫忙或處於困境時給予及時協助。"
+      },
+      {
+        tag: "字音與部首",
+        q: "下列生字的注音與部首配對，哪一組完全正確？",
+        options: [
+          "「贈」：ㄗㄥˋ（貝部） ／ 「惜」：ㄒㄧˊ（心部）",
+          "「誕」：ㄉㄢˋ（日部） ／ 「願」：ㄩㄢˋ（貝部）",
+          "「暖」：ㄋㄨㄢˇ（心部） ／ 「贈」：ㄗㄥ（頁部）",
+          "「惜」：ㄒㄧ（辵部） ／ 「暖」：ㄋㄨㄢˇ（貝部）"
+        ],
+        ans: 0,
+        exp: "「贈」讀作 ㄗㄥˋ（貝部），「惜」讀作 ㄒㄧˊ（心部），「誕」是辵部，「願」是頁部，「暖」是日部。"
+      },
+      {
+        tag: "字形辨析",
+        q: "「耶誕」的「誕」字，下列哪一項說明正確？",
+        options: [
+          "右邊是「延」，與「誕生」有關",
+          "右邊是「廷」，沒有走之部",
+          "是「水」部",
+          "與「蛋」完全同義，可隨意替換"
+        ],
+        ans: 0,
+        exp: "「誕」是辵（走之）部，右邊為「延」，指誕生、生日，不可寫錯。"
+      },
+      {
+        tag: "錯別字偵錯",
+        q: "下列哪一個句子「沒有」錯別字？",
+        options: [
+          "這份耶誕禮物雖然簡單，卻是禮輕情意重。",
+          "我們要學會推己極人，多替別人著想。",
+          "同學在急難時幫忙，真是雪中送碳。",
+          "這份禮物帶給大家溫緩的祝福。"
+        ],
+        ans: 0,
+        exp: "A 完全正確；B 應為「推己及人」；C 應為「雪中送炭」；D 應為「溫暖」。"
+      },
+      {
+        tag: "段落結構",
+        q: "課文「起」段圍繞耶誕禮物展開，主要帶出什麼思考？",
+        options: [
+          "什麼才是真正有意義、讓人感到溫暖的禮物",
+          "百貨公司哪一家折扣最多",
+          "如何製作複雜的機器人",
+          "耶誕節一定要吃大餐"
+        ],
+        ans: 0,
+        exp: "開頭從耶誕禮物的期待出發，引導思考禮物的真正價值與心意。"
+      },
+      {
+        tag: "段落結構",
+        q: "課文「承」段強調用心挑選與設想對方需要，展現了什麼態度？",
+        options: [
+          "推己及人、關懷他人的體貼心意",
+          "只挑自己喜歡卻不適合別人的東西",
+          "隨便應付、不用花心思",
+          "炫耀自己的財富"
+        ],
+        ans: 0,
+        exp: "用心了解對方的需要與喜好，是推己及人、體貼關懷的表現。"
+      },
+      {
+        tag: "段落結構",
+        q: "課文「轉」段描寫收到禮物後的體悟，重點在於什麼？",
+        options: [
+          "感受到真誠心意與關懷的溫暖，比物質本身更珍貴",
+          "比較誰拿到的禮物最貴",
+          "因為沒有收到想要的東西而鬧脾氣",
+          "把禮物轉送給陌生人"
+        ],
+        ans: 0,
+        exp: "轉折處凸顯真誠心意與情感交流所帶來的感動與溫暖。"
+      },
+      {
+        tag: "段落結構",
+        q: "課文「合」段號召珍惜祝福並分享溫暖，希望我們怎麼做？",
+        options: [
+          "心懷感恩，並把這份善意與祝福傳遞給更多人",
+          "把祝福藏在心裡，不跟任何人分享",
+          "等明年耶誕節再說",
+          "只對自己好就好"
+        ],
+        ans: 0,
+        exp: "結尾段將感動化為感恩與分享，讓溫暖與祝福持續延續。"
+      },
+      {
+        tag: "句型運用",
+        q: "「這份禮物（  ）是一張卡片，（  ）是一份溫暖的陪伴。」空格中填入哪一組詞語最順暢？",
+        options: [
+          "不只……更……",
+          "雖然……但是……",
+          "既然……就……",
+          "除非……才……"
+        ],
+        ans: 0,
+        exp: "「不只……更……」能把禮物從物品層次提升到情感陪伴的層次。"
+      },
+      {
+        tag: "情境應用",
+        q: "好朋友最近因為考試失利心情不好，你在耶誕節送他一張親手寫的鼓勵卡片，這最符合哪一個成語？",
+        options: [
+          "禮輕情意重",
+          "眾說紛紜",
+          "唱反調",
+          "自私自利"
+        ],
+        ans: 0,
+        exp: "卡片雖然輕巧簡單，但承載了鼓勵與關懷的心意，正是「禮輕情意重」。"
+      },
+      {
+        tag: "情境應用",
+        q: "當同學忘記帶雨具又遇到傾盆大雨，你把雨傘分給他一起走回家，這最貼近哪一個成語？",
+        options: [
+          "雪中送炭",
+          "光明磊落",
+          "各抒己見",
+          "微不足道"
+        ],
+        ans: 0,
+        exp: "在別人最需要幫助的時候給予協助，符合「雪中送炭」的意思。"
+      },
+      {
+        tag: "詞義辨析",
+        q: "「禮輕情意重」中的「輕」字，在這裡的意思是什麼？",
+        options: [
+          "分量輕、簡單或貴重程度不高",
+          "動作很輕柔，不會發出聲音",
+          "心情很輕鬆，沒有壓力",
+          "速度很快"
+        ],
+        ans: 0,
+        exp: "「禮輕」指禮物輕巧、簡單，與「情意重」形成對比。"
+      },
+      {
+        tag: "態度反思",
+        q: "如果收到一份不是自己原本最想要的禮物，下列哪一個做法最恰當？",
+        options: [
+          "先感謝對方的用心與心意，了解送禮者的祝福",
+          "當面說這份禮物很爛、我不喜歡",
+          "生氣不跟對方說話",
+          "把卡片揉掉丟進垃圾桶"
+        ],
+        ans: 0,
+        exp: "先看見並感謝對方的心意，是懂得感恩與尊重他人的表現。"
+      },
+      {
+        tag: "閱讀理解",
+        q: "為什麼說「真正的禮物不在於價錢，而在於心意」？",
+        options: [
+          "因為金錢買不到真誠的關懷、陪伴與設身處地的體貼",
+          "因為貴的禮物都是假的",
+          "因為送禮物不能花任何錢",
+          "因為別人不會喜歡貴的禮物"
+        ],
+        ans: 0,
+        exp: "真誠的關懷與陪伴能觸動人心，這是單靠價錢無法衡量的。"
+      },
+      {
+        tag: "成語搭配",
+        q: "下列哪一組詞語最適合用來形容「家人或好友之間深厚真誠的關懷」？",
+        options: [
+          "情深意重",
+          "唱反調",
+          "鬧彆扭",
+          "隨波逐流"
+        ],
+        ans: 0,
+        exp: "「情深意重」形容感情深厚、心意誠摯，最適合形容深厚的關懷。"
+      },
+      {
+        tag: "綜合應用",
+        q: "班上舉辦耶誕祝福活動時，下列哪一種做法最能展現第 11 課的精神？",
+        options: [
+          "用心寫下對同學的鼓勵與感謝，並分享自己的祝福",
+          "只挑最貴的禮物互相比拚",
+          "故意送惡作劇的物品捉弄別人",
+          "不參與也不給予任何祝福"
+        ],
+        ans: 0,
+        exp: "用心寫出鼓勵與祝福，並樂於分享，最能體現本課的關懷精神。"
+      },
+      {
+        tag: "詞語理解",
+        q: "「推己及人」在人際互動中能幫助我們做到什麼？",
+        options: [
+          "更容易理解別人的感受與需求，減少誤會與摩擦",
+          "讓別人一定要聽自己的話",
+          "不用再聽別人說話",
+          "只看得到自己的優點"
+        ],
+        ans: 0,
+        exp: "推己及人能培養同理心，有助於理解他人並減少衝突。"
+      },
+      {
+        tag: "成語正誤判斷",
+        q: "關於「雪中送炭」的用法，下列哪一項敘述正確？",
+        options: [
+          "常用來比喻在別人急需幫忙時給予及時協助",
+          "只能用在冬天烤火取暖的敘述",
+          "是貶義詞，用來批評別人愛管閒事",
+          "意思是浪費煤炭"
+        ],
+        ans: 0,
+        exp: "「雪中送炭」是褒義成語，比喻在他人困難或急需時提供幫助。"
+      },
+      {
+        tag: "閱讀理解",
+        q: "讀完第 11 課〈耶誕禮物〉後，我們在送禮或表達心意時，第一步應該做什麼？",
+        options: [
+          "先了解對方的需要與想法，帶著真誠的心意去準備",
+          "先比較誰送得最貴",
+          "隨便拿一樣東西敷衍了事",
+          "等別人先送再決定要不要送"
+        ],
+        ans: 0,
+        exp: "帶著真誠的心意並了解對方的需要，才能送出有溫度的禮物。"
+      },
+      {
+        tag: "詞語辨析",
+        q: "下列哪一個詞語最適合用來形容「微小的善意卻能帶來很大的溫暖」？",
+        options: [
+          "禮輕情意重",
+          "半途而廢",
+          "千篇一律",
+          "自相矛盾"
+        ],
+        ans: 0,
+        exp: "「禮輕情意重」強調簡單微小的心意也能承載深厚的情感。"
+      },
+      {
+        tag: "綜合總結",
+        q: "綜合第 11 課〈耶誕禮物〉的重點，下列哪一句話最適合作為複習總結？",
+        options: [
+          "用心體察、推己及人，讓每一份禮物都成為傳遞祝福與溫暖的橋梁",
+          "禮物越貴代表感情越好，便宜的禮物沒有意義",
+          "只要收到禮物就好，不用感謝對方",
+          "送禮只是形式，不需要用心思考"
+        ],
+        ans: 0,
+        exp: "結合推己及人與真誠心意，禮物就能成為傳遞溫暖與祝福的橋梁。"
+      }
+    ];
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let showWrongOnly = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      questions.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const isWrong = chosen !== null && chosen !== item.ans;
+
+        if (showWrongOnly && !isWrong) return;
+
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        let optionsHtml = '';
+        item.options.forEach((optText, optIdx) => {
+          let btnClass = 'opt-btn';
+          let disabled = '';
+          if (chosen !== null) {
+            disabled = 'disabled';
+            if (optIdx === item.ans) btnClass += ' correct';
+            else if (optIdx === chosen) btnClass += ' wrong';
+          }
+          optionsHtml += `
+            <button class="${btnClass}" ${disabled} onclick="selectOption(${idx}, ${optIdx})">
+              <span class="opt-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">第 ${idx + 1} 題</span>
+            <span class="q-tag">${item.tag}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options-list">${optionsHtml}</div>
+          <div class="explanation ${chosen !== null ? 'show' : ''}">
+            <strong>${chosen === item.ans ? '✅ 答對了！' : '💡 觀念解析：'}</strong>${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (container.innerHTML === '' && showWrongOnly) {
+        container.innerHTML = `<div class="white-card" style="text-align:center;">🎉 目前沒有答錯的題目喔！繼續保持！</div>`;
+      }
+
+      updateStats();
+    }
+
+    function selectOption(qIdx, optIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.filter((a, idx) => a === questions[idx].ans).length;
+      const score = correct * 4;
+
+      document.getElementById('stat-answered').textContent = answered;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-score').textContent = score;
+      document.getElementById('progress-bar').style.width = `${(answered / questions.length) * 100}%`;
+    }
+
+    function toggleWrongOnly() {
+      showWrongOnly = !showWrongOnly;
+      const btn = document.getElementById('btn-filter-wrong');
+      btn.textContent = showWrongOnly ? '📋 顯示全部 25 題' : '🔍 只看答錯題目';
+      btn.style.background = showWrongOnly ? '#f9ecc3' : '#fff';
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(questions.length).fill(null);
+      showWrongOnly = false;
+      const btn = document.getElementById('btn-filter-wrong');
+      btn.textContent = '🔍 只看答錯題目';
+      btn.style.background = '#fff';
+      renderQuiz();
+    }
+
+    renderSentencePractice();
+    renderQuickQuiz();
+    renderQuiz();
+  </script>
+</body>
+</html>
